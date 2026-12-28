@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.gradle/
+build/
+.idea/
+.DS_Store
+.env
+
+# 실행 기록은 대표 실행만 올린다
+runs/*
+!runs/2026-12-28-181205-team-score/
+!runs/2026-12-28-183617-live-score-sync/

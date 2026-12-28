@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "final_version": 1,
+  "history": [
+    {
+      "version": 1,
+      "verdict": "PASS",
+      "weighted_total": 4.5,
+      "reasons": []
+    }
+  ]
+}

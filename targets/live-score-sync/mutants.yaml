@@ -1,0 +1,25 @@
+# 정답 구현에 한 번에 하나씩 넣는 결함. 테스트 초안이 모두 잡아야 한다.
+file: src/main/java/com/grit/a5/LiveScoreService.java
+mutants:
+  - name: 점수가 같아도 저장하고 알림
+    find: "live.equals(saved)"
+    replace: "false"
+  - name: 새 점수를 저장하지 않음
+    find: "\t\trepository.save(gameId, live);\n"
+    replace: ""
+  - name: 새 점수를 알리지 않음
+    find: "\t\tpublisher.publish(gameId, live);\n"
+    replace: ""
+  - name: 바뀌기 전 점수를 알림
+    find: "publisher.publish(gameId, live)"
+    replace: "publisher.publish(gameId, saved)"
+  - name: 조회 실패를 오류로 던짐
+    find: "(LiveScoreUnavailableException e) {\n\t\t\treturn;"
+    replace: "(LiveScoreUnavailableException e) {\n\t\t\tthrow e;"
+  - name: 조회에 실패하면 0대0으로 저장하고 알림
+    find: "(LiveScoreUnavailableException e) {\n\t\t\treturn;"
+    replace: "(LiveScoreUnavailableException e) {\n\t\t\tlive = new Score(0, 0);"
+  # Eval이 찾아낸 결함: 득점이 취소돼 점수가 줄어들면 반영되지 않는다
+  - name: 점수가 커질 때만 저장하고 알림
+    find: "live.equals(saved)"
+    replace: "live.home() <= saved.home() && live.away() <= saved.away()"

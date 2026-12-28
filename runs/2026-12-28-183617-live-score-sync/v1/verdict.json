@@ -1,0 +1,7 @@
+{
+  "verdict": "REJECT",
+  "weighted_total": 4.1,
+  "reasons": [
+    "결함을 잡지 못함: 점수가 커질 때만 저장하고 알림"
+  ]
+}

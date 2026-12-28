@@ -1,0 +1,2 @@
+pyyaml==6.0.3
+gherkin-official==43.1.2

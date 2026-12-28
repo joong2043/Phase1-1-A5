@@ -1,0 +1,20 @@
+{
+  "slug": "live-score-sync",
+  "requirement": "ESPN API로 경기의 현재 점수를 조회해서, 저장된 점수와 다르면 새 점수를 저장하고 알린다. 점수가 같으면 저장하지도 알리지도 않는다. 조회에 실패하면 오류 없이 끝내고, 저장된 점수를 그대로 두고 알리지 않는다.",
+  "test_class": "LiveScoreServiceTest",
+  "package": "com.grit.a5",
+  "libraries": [
+    "JUnit 5",
+    "AssertJ",
+    "Mockito"
+  ],
+  "api": [
+    "record Score(int home, int away) : 홈팀과 원정팀의 점수",
+    "new LiveScoreService(LiveScoreClient client, ScoreRepository repository, ScorePublisher publisher) : 점수 동기화 서비스",
+    "void LiveScoreService.sync(long gameId) : 경기 하나의 점수를 동기화한다",
+    "interface LiveScoreClient { Score fetchScore(long gameId); } : ESPN API로 현재 점수를 조회한다. 실패하면 LiveScoreUnavailableException을 던진다",
+    "interface ScoreRepository { Score findByGameId(long gameId); void save(long gameId, Score score); } : 점수를 조회하고 저장한다",
+    "interface ScorePublisher { void publish(long gameId, Score score); } : 바뀐 점수를 알린다",
+    "new LiveScoreUnavailableException(String message) : 조회 실패를 나타내는 RuntimeException"
+  ]
+}

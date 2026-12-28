@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "final_version": 2,
+  "history": [
+    {
+      "version": 1,
+      "verdict": "REJECT",
+      "weighted_total": 4.1,
+      "reasons": [
+        "결함을 잡지 못함: 점수가 커질 때만 저장하고 알림"
+      ]
+    },
+    {
+      "version": 2,
+      "verdict": "PASS",
+      "weighted_total": 5.0,
+      "reasons": []
+    }
+  ]
+}

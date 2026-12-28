@@ -1,0 +1,15 @@
+# 정답 구현에 한 번에 하나씩 넣는 결함. 테스트 초안이 모두 잡아야 한다.
+file: src/main/java/com/grit/a5/Team.java
+mutants:
+  - name: 최소 득점까지 거부
+    find: "points < MIN_POINTS"
+    replace: "points <= MIN_POINTS"
+  - name: 최대 득점까지 거부
+    find: "points > MAX_POINTS"
+    replace: "points >= MAX_POINTS"
+  - name: 득점하면 점수가 내려감
+    find: "score += points"
+    replace: "score -= points"
+  - name: 득점 검증을 하지 않음
+    find: "\t\tvalidatePoints(points);\n"
+    replace: ""
